@@ -6,7 +6,7 @@
 
 ## 🚀 주요 기능 (Key Features)
 
-- **评估 (Assessment)**: 소프트웨어 개발, 데이터, 시스템 아키텍처 등 TOPCIT 6대 영역별 문제 풀이 제공.
+- **평가 (Assessment)**: 소프트웨어 개발, 데이터, 시스템 아키텍처 등 TOPCIT 6대 영역별 문제 풀이 제공.
 - **랭킹 시스템 (Ranking)**: 총점 기준의 티어(Bronze ~ Diamond) 시스템 및 시즌별 랭킹 대시보드.
 - **마이페이지 (My Page)**: 개인별 영역별 점수 통계 및 티어 정보 확인, 닉네임 변경 관리.
 - **인증 (Authentication)**: 학교 구글 계정(@vision.hoseo.edu) 연동 로그인 및 일반 로그인 지원.
