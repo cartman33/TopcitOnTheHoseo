@@ -1,7 +1,9 @@
 package org.example.topcitonthehoseo.util;
+import java.nio.charset.StandardCharsets;
 import java.security.Key;
 import java.util.Date;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import io.jsonwebtoken.Claims;
@@ -18,9 +20,9 @@ public class JwtUtil {
     private final long accessTokenValidity = 1000L * 60 * 30; // 30분
     private final long refreshTokenValidity = 1000L * 60 * 60 * 24 * 7; // 7일
 
-    public JwtUtil() {
-        String secret = "ThisIsASecretKeyForJwtEncodingMustBeAtLeast256BitsLong!";
-        this.key = Keys.hmacShaKeyFor(secret.getBytes());
+    // 서명 키는 코드에 두지 않고 환경 변수 JWT_SECRET(32바이트 이상)에서 읽는다.
+    public JwtUtil(@Value("${jwt.secret}") String secret) {
+        this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     }
 
     public String createAccessToken(String studentId, String role) {

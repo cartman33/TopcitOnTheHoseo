@@ -18,7 +18,10 @@ DB_USERNAME=
 DB_PASSWORD=
 REDIS_HOST=localhost
 REDIS_PORT=6379
+JWT_SECRET=
 ```
+
+`JWT_SECRET`은 JWT 서명 키입니다. 32자 이상의 임의 문자열을 넣습니다. 값이 없거나 짧으면 서버가 시작되지 않습니다.
 
 ```bash
 ./gradlew bootRun
