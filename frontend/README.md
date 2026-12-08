@@ -1,70 +1,56 @@
-# Getting Started with Create React App
+# Topcit on the HOSEO : Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Topcit on the HOSEO의 React 프론트엔드입니다. 프로젝트 전체 소개는 [루트 README](../README.md)를 참고하세요.
 
-## Available Scripts
+## 기술 스택
 
-In the project directory, you can run:
+JavaScript, React 19, React Router 7, Axios, `@react-oauth/google`, CSS
 
-### `npm start`
+## 실행
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+`.env` 파일을 만들고 아래 값을 채웁니다.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```properties
+REACT_APP_BACKEND_URL=http://localhost:8080
+REACT_APP_GOOGLE_CLIENT_ID=
+```
 
-### `npm test`
+```bash
+npm install
+npm start        # 개발 서버 (http://localhost:3000)
+npm run build    # 배포용 빌드
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 구조
 
-### `npm run build`
+```text
+src/
+├── App.js                  # 라우팅과 로그인 상태에 따른 접근 제어
+├── index.js                # GoogleOAuthProvider 설정
+├── components/
+│   ├── CommonNav.jsx       # 공통 상단 내비게이션
+│   ├── LoginForm.jsx       # 학번 로그인, 구글 로그인 버튼
+│   ├── SignupForm.jsx      # 회원가입, 닉네임 중복 확인
+│   ├── PasswordResetForm.jsx
+│   └── SelectionModal.jsx  # 문제 영역 선택 모달
+└── pages/
+    ├── MainPage/           # 메인 화면
+    ├── LoginPage/          # 로그인
+    ├── SignupPage/         # 회원가입
+    ├── PasswordResetPage/  # 비밀번호 재설정
+    ├── TopcitTestPage/     # 문제 풀이, 제출, 리뷰, 오류 신고
+    ├── RankingPage/        # 시즌별 랭킹
+    └── MyPage/             # 영역별 점수, 티어, 닉네임 변경
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 화면 경로
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+| 경로 | 화면 | 로그인 필요 |
+|:---|:---|:---:|
+| `/` | 메인 | |
+| `/login` | 로그인 | |
+| `/signup` | 회원가입 | |
+| `/find-password` | 비밀번호 재설정 | |
+| `/topcit-test?area={영역}` | 문제 풀이 | ✓ |
+| `/ranking` | 랭킹 | ✓ |
+| `/mypage` | 마이페이지 | ✓ |
